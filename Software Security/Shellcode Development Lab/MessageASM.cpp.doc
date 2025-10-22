@@ -1,0 +1,79 @@
+#include<windows.h>
+
+int main()
+{
+//		LoadLibrary("user32.dll");
+		_asm
+		{		
+			push ebp
+			mov ebp,esp
+
+			
+			//PUSH 0x00206c6c
+mov edx,0x11317D7D
+sub edx,0x11111111
+PUSH edx	
+PUSH 0x642e3233
+PUSH 0x72657375
+mov eax,esp
+push eax
+mov eax,0x7c801d7b //LoadLibrary sp3
+			call eax
+
+			//标题"网络安全"->ebx
+			//PUSH 0x00202020
+
+			mov edx,0x11313131
+			sub edx,0x11111111
+	    	PUSH edx
+
+            PUSH 0xabc8b2b0
+            PUSH 0xe7c2f8cd
+
+			mov ebx,esp
+
+			//内容"网络攻防ShellCode测试!"->ecx
+            //PUSH 0x002021d4
+			mov edx,0x113132E5
+			sub edx,0x11111111
+	    	PUSH edx
+            PUSH 0xcae2b265
+            PUSH 0x646f436c
+            PUSH 0x6c656853
+            PUSH 0xc0b7a5b9
+            PUSH 0xe7c2f8cd
+			
+			mov ecx,esp
+			mov edx,0x11111112
+			sub edx,0x11111112
+	    	PUSH edx
+						
+			push 1				//1
+	        push ebx			//标题
+			push ecx			//内容
+			xor eax,eax
+			push eax
+			//push 0				//0
+			mov eax,77d507eah	//MessageBoxA()
+			call eax
+
+           xor eax,eax 
+           call eax
+			//		xor eax, eax        //zero out eax (NULL)
+			//	push eax            // put zero to stack (exitcode parameter) 
+			//	mov eax,0x7c81cafa	// ExitProcess(exitcode)
+			//	call eax            // exit cleanly
+	}
+		return 0;
+}
+
+
+
+/*
+int MessageBox(
+HWND hWnd,          // handle of owner window
+LPCTSTR lpText,     // address of text in message box
+LPCTSTR lpCaption,  // address of title of message box
+UINT uType          // style of message box
+);
+*/

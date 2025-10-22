@@ -1,0 +1,68 @@
+#include <windows.h>
+#include <stdio.h>
+typedef void (*MYPROC)(LPTSTR);
+int main()
+{	
+		HINSTANCE LibHandle;
+		MYPROC ProcAdd;
+
+		LibHandle = LoadLibrary("ntdll");
+		printf("ntdll LibHandle = //x%x\n", LibHandle);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"RtlEnterCriticalSection");	
+		printf("RtlEnterCriticalSection = //x%x\n", ProcAdd);
+
+
+  		LibHandle = LoadLibrary("msvcrt");
+		printf("msvcrt LibHandle = //x%x\n", LibHandle);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"system");	
+		printf("system = //x%x\n", ProcAdd);
+
+		LibHandle = LoadLibrary("kernel32");
+		printf("kernel32 LibHandle = //x%x\n", LibHandle);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"LoadLibraryA");	
+		printf("LoadLibrary = //x%x\n", ProcAdd);
+
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"SetUnhandledExceptionFilter");	
+		printf("SetUnhandledExceptionFilter = //x%x\n", ProcAdd);
+
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"RtlEnterCriticalSection");	
+		printf("RtlEnterCriticalSection = //x%x\n", ProcAdd);
+
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"WinExec");
+		printf("WinExec = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"ExitProcess");
+		
+		printf("ExitProcess = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"GetProcAddress");	
+		printf("GetProcAddress = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"CreatePipe");	
+		printf("CreatePipe = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"CreateProcessA");	
+		printf("CreateProcessA = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"PeekNamedPipe");	
+		printf("PeekNamedPipe = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"WriteFile");	
+		printf("WriteFile = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"ReadFile");	
+		printf("ReadFile = //x%x\n", ProcAdd);
+		
+		LibHandle = LoadLibrary("Ws2_32");
+		printf("Ws2_32 LibHandle = //x%x\n", LibHandle);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"WSAStartup");	
+		printf("WSAStartup = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"socket");	
+		printf("socket = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"bind");	
+		printf("bind = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"listen");	
+		printf("listen = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"accept");	
+		printf("accept = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"send");	
+		printf("send = //x%x\n", ProcAdd);
+		ProcAdd=(MYPROC)GetProcAddress(LibHandle,"recv");	
+		printf("recv = //x%x\n", ProcAdd);
+
+				
+		return 0;
+}

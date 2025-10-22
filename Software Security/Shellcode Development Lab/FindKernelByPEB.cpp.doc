@@ -1,0 +1,49 @@
+#include<stdio.h>
+#include <windows.h>
+int main()
+{
+	//unsigned long AddKer;
+//	GetProcAddress(LoadLibrary("kernel32"),"GetProcAddress");
+
+	__asm
+	{
+		mov eax, fs:0x30		;PEB
+			mov eax, [eax + 0x0c]	;Ldr
+			mov esi, [eax + 0x1c]	;Flink
+			lodsd                
+			mov eax, [eax + 0x08]	;eax就是kernel32.dll的地址
+	
+			mov			ebp, eax				;kernel32.dll 基址
+            mov         eax, [ebp+3Ch]				;eax = PE首部
+			mov         edx,[ebp+eax+78h]
+			add         edx,ebp						;edx = 输出表地址
+			mov         ecx,[edx+18h]				;ecx = 输出函数的个数
+            mov         ebx,[edx+20h]				 
+			add         ebx,ebp						;ebx ＝函数名地址,AddressOfName						
+search:
+			dec         ecx
+			mov         esi,[ebx+ecx*4]				
+			add         esi,ebp						;依次找每个函数名称
+		;GetProcAddress
+			mov			eax,0x50746547
+			cmp			[esi],	eax;		'PteG'
+			jne		search
+			mov			eax,0x41636f72
+			cmp			[esi+4],eax;		'Acor'
+			jne		search					
+													;如果是GetProcA，表示找到了		
+            mov         ebx,[edx+24h]
+			add         ebx,ebp					;ebx = 索引号地址,AddressOf
+			mov         cx,[ebx+ecx*2]			;ecx = 计算出的索引号值
+            mov         ebx,[edx+1Ch]
+			add         ebx,ebp					;ebx ＝ 函数地址的起始位置,AddressOfFunction
+			mov         eax,[ebx+ecx*4]			
+			add         eax,ebp					;利用索引值，计算出GetProcAddress的地址
+			
+	}
+	
+	return 0;
+}
+
+//xp sp0 应该是77E40000
+//GetProcAddress  0x77E5A5FD

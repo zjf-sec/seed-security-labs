@@ -1,0 +1,28 @@
+#include<iostream.h>
+#include<windows.h>
+#include <windows.h>
+#include <stdio.h>
+int main(int,char**,char**)
+{
+
+	BYTE* pbyte;
+	int nPos=0,nAddr=0;
+	HINSTANCE hHinst=NULL;
+	bool bTips=true;
+	hHinst=LoadLibrary("kernel32.dll");
+	if(!hHinst) return 0;
+	pbyte=(BYTE*)hHinst;
+	while(bTips)
+	{
+		if(pbyte[nPos]==0xff && pbyte[nPos+1]==0xe4)
+		{
+			nAddr=(int)pbyte+nPos;
+			printf("JMP ESP address is 0x%x\n",nAddr);
+			bTips=false;
+         }
+        else
+           nPos++;
+     }
+     if(hHinst!=NULL) FreeLibrary(hHinst);
+     return 1;
+}
